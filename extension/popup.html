@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 400px;
+      min-height: 300px;
+      padding: 0;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #0077B5 0%, #00A0DC 100%);
+      color: white;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .container {
+      padding: 16px;
+    }
+
+    .profile-info {
+      background: #f3f6f8;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+
+    .profile-info p {
+      margin: 4px 0;
+      color: #333;
+    }
+
+    .profile-info strong {
+      color: #0077B5;
+    }
+
+    .result {
+      background: #e7f3ff;
+      border-left: 4px solid #0077B5;
+      border-radius: 4px;
+      padding: 12px;
+      margin-top: 16px;
+    }
+
+    .result.success {
+      background: #e8f5e9;
+      border-left-color: #4caf50;
+    }
+
+    .result.error {
+      background: #ffebee;
+      border-left-color: #f44336;
+    }
+
+    .result-item {
+      margin: 8px 0;
+    }
+
+    .result-label {
+      font-weight: 600;
+      color: #555;
+      display: inline-block;
+      width: 80px;
+    }
+
+    .result-value {
+      color: #333;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #0077B5;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: #006399;
+    }
+
+    button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 20px;
+      color: #666;
+    }
+
+    .spinner {
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid #0077B5;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 10px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .tabs {
+      display: flex;
+      border-bottom: 2px solid #e0e0e0;
+      margin-bottom: 16px;
+    }
+
+    .tab {
+      flex: 1;
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: #666;
+      font-weight: 500;
+    }
+
+    .tab.active {
+      color: #0077B5;
+      border-bottom-color: #0077B5;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .settings-link {
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .settings-link a {
+      color: #0077B5;
+      text-decoration: none;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>LinkedIn Contact Finder</h1>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="search">Search</button>
+    <button class="tab" data-tab="settings">Settings</button>
+  </div>
+
+  <div class="container">
+    <!-- Search Tab -->
+    <div class="tab-content active" id="search-tab">
+      <div class="profile-info" id="profileInfo">
+        <p><strong>Name:</strong> <span id="profileName">Not detected</span></p>
+        <p><strong>Company:</strong> <span id="profileCompany">Not detected</span></p>
+      </div>
+
+      <button id="searchBtn">Find Contact Information</button>
+
+      <div id="loadingDiv" class="loading" style="display: none;">
+        <div class="spinner"></div>
+        <p>Searching across multiple sources...</p>
+      </div>
+
+      <div id="resultDiv" style="display: none;"></div>
+    </div>
+
+    <!-- Settings Tab -->
+    <div class="tab-content" id="settings-tab">
+      <div class="settings-link">
+        <p>Manage your accounts and view statistics</p>
+        <button id="openSettings">Open Settings Page</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
